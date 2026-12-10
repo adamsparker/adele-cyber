@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adele Labs · Кибербез-тренажёр</title>
+<meta name="claude:search" content="Тренажёр по кибербезопасности в браузере: терминал с командами grep, cat, base64, шифр Цезаря, 8 заданий про фишинг, брутфорс, пароли, порты и хэши, с подсказками и готовыми ответами. Доска достижений в виде пинов. Похож на CTF-песочницу.">
+<style>
+:root{--bg:#f2f3f5;--card:#fff;--tx:#1b1b1f;--mu:#6f7380;--bd:#e7e9ee;--dot:#d3d6de;--chip:#f4f5f8;--btn:#16171a;--btx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.i{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+header{display:flex;align-items:center;gap:10px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand{display:flex;gap:10px;align-items:center;margin-right:auto}.brand b{font-size:18px}.brand small{display:block;color:var(--mu);font-size:12px;line-height:1.1}
+.mk{width:36px;height:36px;padding:7px;background:#16171a;color:#7ee787;border-radius:11px}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;display:flex;gap:6px;align-items:center;position:relative}.pill:hover{border-color:var(--tx)}
+.pill.dot:after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--card)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:28px;padding:16px 28px 20px;overflow:hidden}
+.pane{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;position:relative}
+.ev{--b0:#fff1a0;--b1:#ecd35c}.say{--b0:#b9c8ff;--b1:#8da3f0}.mem{--b0:#ffd2ae;--b1:#eaa774}.rep{--b0:#dac7f6;--b1:#b293e5}.dev{--b0:#bde8c3;--b1:#84c68d}.cg{--b0:#ffe3a6;--b1:#e0b44f}.ord{--b0:#ffc9de;--b1:#ee9bbc}
+.nb{align-self:center;max-height:100%;padding:16px 16px 16px 44px;background-image:repeating-linear-gradient(transparent 0 27px,var(--bd) 27px 28px);transform:rotate(-1deg);box-shadow:0 10px 24px #0002;border-radius:8px 16px 16px 8px}
+.nb:before{content:"";position:absolute;left:36px;top:0;bottom:0;width:1.5px;background:#e5484d66}
+.nb h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tk{text-align:left;width:100%;background:var(--b0);border:1.5px solid var(--b1);border-radius:8px;color:#1b1b1f;font-weight:500;padding:9px 12px;display:flex;gap:8px;align-items:flex-start;flex:none}
+.tk small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.tk.cur{outline:2px dashed #5b7cff;outline-offset:3px}
+.cbx{flex:0 0 18px;height:18px;border-radius:5px;border:1.5px solid #0006;margin-top:1px;display:grid;place-items:center;color:#fff}
+.done .cbx{background:#2da44e;border-color:#2da44e}
+.stagew{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;height:100%;min-width:0}
+.lap{width:100%;max-width:1180px;height:100%;max-height:860px;display:flex;flex-direction:column;align-items:center;min-height:0}
+.lid{flex:1;min-height:0;width:100%}
+.scr{width:100%;height:100%;background:#0a0b0e;border:3px solid #c4c8d2;border-radius:18px 18px 4px 4px;padding:12px 10px 10px;box-shadow:0 14px 34px #0004}
+.scr-in{height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#0f1219;--card:#181c25;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--chip:#232834;--btn:#f2f3f5;--btx:#16171a;color:var(--tx)}
+.base{flex:none;width:104%;height:16px;border-radius:2px 2px 20px 20px;background:linear-gradient(#e3e6ec,#a9afbc);box-shadow:0 8px 14px #0003}
+.wbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#141720;border-bottom:1px solid var(--bd);flex:none}
+.wbar:after{content:"adele-sec";margin-left:auto;color:var(--mu);font:12px ui-monospace,Menlo,monospace}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840;margin-right:10px}
+.wt{border:0;background:transparent;color:var(--mu);border-radius:8px;padding:5px 12px;display:flex;gap:6px;align-items:center;font-size:13px}.wt.on{background:var(--chip);color:var(--tx)}
+.wmain{flex:1;min-height:0}.wmain .pane{height:100%;background:transparent;border-radius:0;padding:14px}
+#p2{display:none}body[data-tab="2"] #p1{display:none}body[data-tab="2"] #p2{display:flex}
+.goal{background:var(--chip);border-radius:12px;padding:10px 12px;flex:none;display:flex;flex-direction:column;gap:6px;max-height:46%;overflow:auto}.goal span{color:var(--mu);font-size:14px}
+.gb{display:flex;gap:8px;flex-wrap:wrap}.gb button,.k button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.rv{background:#2da44e22;border:1px solid #2da44e;border-radius:10px;padding:8px 10px;font-size:14px}.rv b{display:block;color:#7ee787}.rv code{display:block;margin-top:4px;font:13px ui-monospace,Menlo,monospace;color:#79c0ff;word-break:break-all}
+#term{flex:1;min-height:90px;overflow:auto;background:#0b0f19;border-radius:12px;padding:10px 12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word}
+#term .c{color:#79c0ff}#term .ok{color:#7ee787}#term .er{color:#ff8b8b}#term .mu{color:#8b949e}#term .u{color:#e3b341}
+.nx{margin-left:8px;border:0;background:#fff;color:#16171a;border-radius:999px;padding:3px 12px;font-weight:600}
+.inp{display:flex;gap:8px;align-items:center;background:#0b0f19;border-radius:12px;padding:4px 12px;flex:none;color:#7ee787;font:14px ui-monospace,Menlo,monospace}
+.inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6edf3;font:16px ui-monospace,Menlo,monospace;padding:8px 0}
+.k{display:flex;gap:6px;overflow-x:auto;flex:none}.k button{font:600 13px ui-monospace,Menlo,monospace;flex:none}
+.fl{background:var(--chip);border-radius:12px;overflow:hidden;flex:none}.fl h4{margin:0;padding:6px 12px;font:600 13px ui-monospace,Menlo,monospace;background:var(--b0);color:#1b1b1f;border-bottom:1.5px solid var(--b1)}
+.fl pre{margin:0;padding:8px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:var(--tx)}
+#pm{position:fixed;inset:0;z-index:90;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}#pm.on{display:flex}
+.pmb{background:var(--card);border-radius:20px;padding:16px;width:min(720px,100%);max-height:88dvh;overflow:auto}
+.pmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pmh h2{margin:0;font-size:18px}
+.pmh button{border:0;background:var(--chip);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.board{background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:18px 18px;background-color:var(--bg);border-radius:16px;padding:18px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 8px}
+.pin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:13px;transform:rotate(var(--r))}
+.pn{width:74px;height:74px;border-radius:50%;background:var(--b0);border:3.5px solid var(--b1);display:grid;place-items:center;color:#1b1b1f;position:relative;box-shadow:0 4px 10px #0003,inset 0 -6px 0 #0001}
+.pn:before{content:"";position:absolute;top:-9px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa1ae 60%,#5d6472)}
+.pin.lk .pn{background:transparent;border:2px dashed var(--mu);box-shadow:none;color:var(--mu)}.pin.lk .pn:before{display:none}.pin.lk .pn svg{opacity:.35}
+.pin b{display:block}.pin small{color:var(--mu);font-size:12px;line-height:1.2;max-width:120px;display:block}
+.pin.fresh .pn{animation:st .6s cubic-bezier(.3,1.5,.5,1)}@keyframes st{0%{transform:translateY(-40px) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--btn);color:var(--btx);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:120;white-space:nowrap}#toast.on{opacity:1}
+#nav{display:none}
+@media(max-width:900px){
+ main{display:block;padding:6px}
+ .nb{height:100%;transform:none;border-radius:14px}
+ body[data-tab="0"] .stagew{display:none}body:not([data-tab="0"]) .nb{display:none}
+ header{padding:8px 14px}.brand small,.pill span.t{display:none}
+ .base,.wbar{display:none}.lap{max-width:none;max-height:none}.scr{padding:4px;border-width:2px;border-radius:12px}
+ .wmain .pane{padding:10px}
+ #nav{display:flex;gap:4px;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px}
+ #nav button{flex:1;border:0;background:transparent;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px;border-radius:10px}
+ #nav button.on{color:var(--tx);background:var(--chip);font-weight:600}
+ .board{grid-template-columns:repeat(3,1fr)}#toast{bottom:150px}
+}
+</style></head><body data-tab="1">
+<header><div class="brand"><svg class="i mk" id="mk" viewBox="0 0 24 24"></svg><div><b>Adele Labs</b><small>Кибербез-тренажёр</small></div></div>
+<button class="pill" id="rs"></button><button class="pill" id="pb"></button></header>
+<main>
+<section class="pane nb" id="p0"><h2>Задания</h2><div id="tl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+<div class="stagew"><div class="lap"><div class="lid"><div class="scr"><div class="scr-in">
+<div class="wbar"><i></i><i></i><i></i><button class="wt" data-n="1"></button><button class="wt" data-n="2"></button></div>
+<div class="wmain">
+<section class="pane" id="p1"><div class="goal" id="goal"></div><div id="term"></div><div class="k" id="k"></div><div class="inp">$<input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="help"></div></section>
+<section class="pane" id="p2"><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></section>
+</div></div></div></div><div class="base"></div></div></div>
+</main>
+<nav id="nav"></nav>
+<div id="pm"><div class="pmb"><div class="pmh"><h2>Пины <span id="pc" style="color:var(--mu);font-weight:400"></span></h2><button id="px"></button></div><div class="board" id="bd"></div></div></div>
+<div id="toast"></div>
+<script>
+const P={term:'<path d="M4 5h16v14H4zM8 10l3 2-3 2M13 15h4"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12l5 5 9-10"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+const ic=(n,s=18)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}">${P[n]}</svg>`;
+const $=id=>document.getElementById(id),H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CL=['ev','say','mem','rep','dev','cg','ord'];
+/* ===== файлы-улики ===== */
+const F={
+'urls.txt':'1 https://www.paypal.com/signin\n2 https://paypa1-secure.com/login\n3 https://github.com/login\n4 https://accounts.google.com\n5 https://www.wikipedia.org',
+'auth.log':'Dec 10 03:12:01 sshd: Accepted password for admin from 10.0.0.5\nDec 10 03:14:22 sshd: Failed password for root from 185.220.101.7\nDec 10 03:14:25 sshd: Failed password for root from 185.220.101.7\nDec 10 03:14:29 sshd: Failed password for admin from 91.200.12.44\nDec 10 03:14:31 sshd: Failed password for root from 185.220.101.7\nDec 10 03:14:36 sshd: Failed password for user from 185.220.101.7\nDec 10 03:14:40 sshd: Failed password for root from 91.200.12.44\nDec 10 03:14:44 sshd: Failed password for root from 185.220.101.7\nDec 10 03:20:10 sshd: Accepted password for anna from 10.0.0.8',
+'passwords.txt':'1 123456\n2 qwerty\n3 Password1\n4 k9#Lm2$vQx!7pR\n5 summer2020',
+'secret.txt':'UGFzc3dvcmQ6IGRyYWdvbjQy',
+'note.txt':'Vhfxulwb lv d surfhvv',
+'mail.txt':'From: "Поддержка банка" <support@bank-ru.com>\nReply-To: helpdesk@bank-secure.xyz\nSubject: СРОЧНО! Ваша карта заблокирована\nReceived-SPF: fail\nСсылка: http://bank-secure.xyz/unlock',
+'scan.txt':'PORT      STATE  SERVICE\n22/tcp    open   ssh\n23/tcp    open   telnet\n80/tcp    open   http\n443/tcp   open   https\n3306/tcp  open   mysql',
+'files.txt':'3f8a1c9e  report.pdf\nb7e24d10  photo.jpg\n9c0de5aa  invoice.exe\n41ab77f3  notes.txt'};
+/* ===== задания с ответами ===== */
+const TK=[
+{t:'Фишинг-ссылка',d:'В urls.txt пять ссылок, одна ведёт на поддельный сайт. Ответь её доменом: answer ДОМЕН',a:['paypa1-secure.com','2'],r:'paypa1-secure.com',x:'Вместо «l» в paypal стоит цифра «1», а домен вообще не paypal.com. Это typosquatting.',s:'cat urls.txt',h:'Сравни домены с настоящими сервисами буква за буквой.'},
+{t:'Брутфорс',d:'В auth.log найди неудачные входы. С какого IP их больше всего? answer IP',a:['185.220.101.7'],r:'185.220.101.7',x:'Пять неудачных попыток с одного адреса за минуту, то есть перебор паролей. Такой IP блокируют на файрволе.',s:'grep Failed auth.log',h:'grep Failed auth.log покажет только неудачные входы. Посчитай адреса.'},
+{t:'Надёжный пароль',d:'Какой пароль из passwords.txt самый надёжный? Ответь номером строки.',a:['4','k9#lm2$vqx!7pr'],r:'4 (k9#Lm2$vQx!7pR)',x:'Он длинный, случайный и с разными типами символов. Остальные из словарей популярных паролей или предсказуемы (слово + год).',s:'cat passwords.txt',h:'Ищи длину, случайность и разные типы символов.'},
+{t:'Base64 — не шифр',d:'secret.txt закодирован в Base64. Раскодируй его командой b64 и назови пароль.',a:['dragon42'],r:'dragon42',x:'Base64 — это кодировка, а не защита: раскодировать её может кто угодно.',s:'cat secret.txt\nb64 UGFzc3dvcmQ6IGRyYWdvbjQy',h:'Скопируй строку из secret.txt и подставь после b64.'},
+{t:'Шифр Цезаря',d:'note.txt зашифрован сдвигом на 3. Расшифруй командой rot и ответь последним словом.',a:['process','security is a process'],r:'process',x:'Сдвиг назад на 3 даёт «Security is a process». Шифр Цезаря ломается перебором всех 25 сдвигов.',s:'rot -3 Vhfxulwb lv d surfhvv',h:'rot -3 ТЕКСТ сдвигает буквы назад на 3 (или rot 23).'},
+{t:'Письмо «из банка»',d:'Разбери mail.txt. На какой домен уйдёт твой ответ, если нажать «Ответить»?',a:['bank-secure.xyz'],r:'bank-secure.xyz',x:'Reply-To не совпадает с From, а проверка SPF провалена, значит письмо подделано. Ответ ушёл бы мошенникам.',s:'cat mail.txt',h:'Смотри поле Reply-To, а не From.'},
+{t:'Открытые порты',d:'В scan.txt итог сканирования. Какой порт передаёт пароли удалённого доступа открытым текстом?',a:['23','23/tcp','telnet'],r:'23 (telnet)',x:'Telnet не шифрует трафик, его логин и пароль видны в сети. Его заменяют на SSH (порт 22).',s:'cat scan.txt',h:'Какой из удалённых доступов (ssh или telnet) не шифрует данные?'},
+{t:'Хэш вредоноса',d:'Антивирус сообщил, что вирус имеет хэш 9c0de5aa. Найди имя файла в files.txt.',a:['invoice.exe'],r:'invoice.exe',x:'Сверка хэшей находит известные вирусы. «Счёт» с расширением .exe — типичная маскировка.',s:'grep 9c0de5aa files.txt',h:'grep ШАБЛОН ФАЙЛ ищет строку с хэшем.'}];
+const PN=[['run','Первая команда','Выполни любую команду','term'],['grep','Охотник за логами','Используй grep','search'],['b64','Расшифровщик','Раскодируй Base64','lock'],['rot','Цезарь','Используй rot','key'],['er','Неверно — не страшно','Дай неверный ответ','x'],['hint','Нужна подсказка','Открой подсказку','bulb'],['t4','Полпути','Реши 4 задания','flag'],['t8','Кибердетектив','Реши все задания','shield']];
+/* ===== состояние ===== */
+let S={done:[],pins:[],cur:0},fresh=new Set,shown=false;
+try{const j=JSON.parse(localStorage.getItem('adele-cyber'));if(j&&j.pins)S=j}catch(e){}
+const save=()=>{try{localStorage.setItem('adele-cyber',JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const give=id=>{if(S.pins.includes(id))return;S.pins.push(id);fresh.add(id);toast('Новый пин: '+PN.find(p=>p[0]==id)[1]);$('pb').classList.add('dot');drawPins();save()};
+/* ===== отрисовка ===== */
+function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);$('tl').append(b)})}
+function drawGoal(){const t=TK[S.cur];$('goal').innerHTML=`<b>Задание ${S.cur+1}: ${t.t}</b><span>${H(t.d)}</span><div class="gb"><button id="gh">${ic('bulb',15)}Подсказка</button><button id="ga">${ic('eye',15)}${shown?'Скрыть ответ':'Показать ответ'}</button></div>`+(shown?`<div class="rv"><b>Ответ: ${H(t.r)}</b>${H(t.x)}<code>${H(t.s)}</code></div>`:'');
+ $('gh').onclick=hint;$('ga').onclick=()=>{shown=!shown;drawGoal()}}
+function drawFiles(){$('fl').innerHTML=Object.keys(F).map((n,k)=>`<div class="fl ${CL[k%7]}"><h4>${ic('file',13)} ${n}</h4><pre>${H(F[n])}</pre></div>`).join('')}
+function drawPins(){$('pc').textContent=S.pins.length+' / '+PN.length;$('pb').innerHTML=ic('pin')+`<span class="t">Пины</span> ${S.pins.length}/${PN.length}`;
+ $('bd').innerHTML=PN.map((p,k)=>{const on=S.pins.includes(p[0]);return`<div class="pin ${on?CL[k%7]:'lk'} ${fresh.has(p[0])?'fresh':''}" style="--r:${(k*37%9)-4}deg"><div class="pn">${ic(p[3],30)}</div><div><b>${on?p[1]:'???'}</b><small>${p[2]}</small></div></div>`}).join('')}
+/* ===== терминал ===== */
+const print=h=>{const d=document.createElement('div');d.innerHTML=h;$('term').append(d);$('term').scrollTop=1e9;return d};
+const er=m=>print(`<span class="er">${H(m)}</span>`);
+function pick(k){S.cur=k;shown=false;drawTasks();drawGoal();save();print(`<span class="u">Задание ${k+1}: ${H(TK[k].t)}</span>`);go(1)}
+function hint(){print(`<span class="u">Подсказка: ${H(TK[S.cur].h)}</span>`);give('hint')}
+const HELP=`Команды:
+ls — список файлов
+cat ФАЙЛ — показать файл
+grep [-c] ШАБЛОН ФАЙЛ — найти строки
+wc ФАЙЛ — число строк
+b64 ТЕКСТ — раскодировать Base64
+rot N ТЕКСТ — сдвинуть буквы на N
+hint — подсказка
+answer ОТВЕТ — ответить на задание
+clear — очистить экран`;
+function ans(r){const t=TK[S.cur],v=r.toLowerCase().replace(/^["'«]+|["'».]+$/g,'').trim();
+ if(!v)return er('Формат: answer ТВОЙ_ОТВЕТ');
+ if(t.a.includes(v)){if(!S.done.includes(S.cur)){S.done.push(S.cur);if(S.done.length>=4)give('t4');if(S.done.length>=TK.length)give('t8')}
+  const d=print(`<span class="ok">Верно! ${H(t.x)}</span>`+(S.cur<TK.length-1?'<button class="nx">Дальше</button>':''));const b=d.querySelector('button');if(b)b.onclick=()=>pick(S.cur+1);drawTasks();save()}
+ else{give('er');er('Неверно. Попробуй ещё или открой подсказку.')}}
+function sh(line){const l=line.trim();if(!l)return;print(`<span class="c">$ ${H(l)}</span>`);give('run');
+ const c=l.split(/\s+/)[0].toLowerCase(),r=l.slice(c.length).trim();
+ if(c=='help')return print(H(HELP));
+ if(c=='clear'){$('term').innerHTML='';return}
+ if(c=='ls')return print(Object.keys(F).join('  '));
+ if(c=='cat'||c=='wc'){const f=F[r];if(f==null)return er('Нет файла «'+r+'». Команда ls покажет список.');return print(c=='cat'?H(f):f.split('\n').length+' строк')}
+ if(c=='grep'){const t=r.split(/\s+/),fl=t.filter(x=>x[0]=='-'),a=t.filter(x=>x[0]!='-');if(a.length<2)return er('Формат: grep [-c] ШАБЛОН ФАЙЛ');const n=a[a.length-1],f=F[n];if(f==null)return er('Нет файла «'+n+'».');
+  const p=a[0].replace(/^["']|["']$/g,'').toLowerCase(),m=f.split('\n').filter(x=>x.toLowerCase().includes(p));give('grep');return print(fl.includes('-c')?String(m.length):m.length?H(m.join('\n')):'<span class="mu">(ничего не найдено)</span>')}
+ if(c=='b64'){try{const s=decodeURIComponent(escape(atob(r)));give('b64');return print(H(s))}catch(e){return er('Это не похоже на Base64.')}}
+ if(c=='rot'){const m=r.match(/^(-?\d+)\s+([\s\S]+)$/);if(!m)return er('Формат: rot ЧИСЛО ТЕКСТ, например rot 3 abc');const n=((+m[1]%26)+26)%26;
+  give('rot');return print(H(m[2].replace(/[a-z]/gi,ch=>{const b=ch<'a'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+n)%26+b)})))}
+ if(c=='hint')return hint();
+ if(c=='answer'||c=='ответ')return ans(r);
+ er('Команда «'+c+'» не найдена. Введи help.')}
+/* ===== события ===== */
+const go=n=>{if(n==0&&innerWidth>900)return;document.body.dataset.tab=n;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==n));document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',+b.dataset.n==n))};
+[['list','Задания'],['term','Терминал'],['file','Улики']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
+const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Улики';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
+$('mk').innerHTML=P.shield;$('rs').innerHTML=ic('reset')+'<span class="t">Сбросить</span>';$('px').innerHTML=ic('x');
+$('rs').onclick=()=>{S={done:[],pins:[],cur:0};shown=false;save();$('term').innerHTML='';drawTasks();drawGoal();drawPins();print('<span class="mu">Прогресс сброшен.</span>')};
+$('in').addEventListener('keydown',e=>{if(e.key=='Enter'){const v=$('in').value;$('in').value='';sh(v)}});
+['ls','cat ','grep ','b64 ','rot -3 ','answer ','hint','help'].forEach(k=>{const b=document.createElement('button');b.textContent=k.trim();b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(k=='ls'||k=='hint'||k=='help')sh(k);else{$('in').value=k;$('in').focus()}};$('k').append(b)});
+$('pb').onclick=()=>{$('pm').classList.add('on');$('pb').classList.remove('dot');drawPins();setTimeout(()=>{fresh=new Set},700)};
+$('px').onclick=()=>$('pm').classList.remove('on');$('pm').onclick=e=>{if(e.target==$('pm'))$('pm').classList.remove('on')};
+drawTasks();drawGoal();drawFiles();drawPins();go(1);
+print('<span class="ok">Добро пожаловать в Adele Labs.</span> Введи <span class="c">help</span>, открой «Улики» и реши задания слева. Ответ в любой момент можно посмотреть кнопкой «Показать ответ».');
+</script></body></html>
