@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adele Labs · Кибербез-тренажёр</title>
-<meta name="claude:search" content="Тренажёр по кибербезопасности в браузере: терминал с командами grep, cat, base64, шифр Цезаря, 8 заданий про фишинг, брутфорс, пароли, порты и хэши, с подсказками и готовыми ответами. Доска достижений в виде пинов. Похож на CTF-песочницу.">
+<meta name="claude:search" content="Тренажёр по кибербезопасности в браузере: терминал с командами grep, cat, base64, шифр Цезаря, 16 заданий двух уровней про фишинг, брутфорс, пароли, хэши, XOR, SQL-инъекции и права доступа, справочник, с подсказками и готовыми ответами. Доска достижений в виде пинов. Похож на CTF-песочницу.">
 <style>
 :root{--bg:#f2f3f5;--card:#fff;--tx:#1b1b1f;--mu:#6f7380;--bd:#e7e9ee;--dot:#d3d6de;--chip:#f4f5f8;--btn:#16171a;--btx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#98a0b0;--bd:#2c313c;--dot:#313744;--chip:#262a33;--btn:#f2f3f5;--btx:#16171a}}
@@ -37,10 +37,14 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) 
 .wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840;margin-right:10px}
 .wt{border:0;background:transparent;color:var(--mu);border-radius:8px;padding:5px 12px;display:flex;gap:6px;align-items:center;font-size:13px}.wt.on{background:var(--chip);color:var(--tx)}
 .wmain{flex:1;min-height:0}.wmain .pane{height:100%;background:transparent;border-radius:0;padding:14px}
-#p2{display:none}body[data-tab="2"] #p1{display:none}body[data-tab="2"] #p2{display:flex}
+#p2,#p3{display:none}body[data-tab="2"] #p1,body[data-tab="3"] #p1{display:none}body[data-tab="2"] #p2,body[data-tab="3"] #p3{display:flex}
+#q{background:var(--chip);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:16px;flex:none}
+#ref{display:flex;flex-direction:column;gap:8px}#ref details{background:var(--chip);border-radius:12px;padding:0 12px}#ref summary{cursor:pointer;font-weight:600;padding:10px 0}#ref details>div{padding-bottom:10px;font-size:14px}#ref p{margin:0 0 8px}
+#ref table{width:100%;border-collapse:collapse}#ref td{border-top:1px solid var(--bd);padding:5px 8px 5px 0;vertical-align:top}#ref td:first-child{font:600 13px ui-monospace,Menlo,monospace;width:36%}
+.grp{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-top:4px}
 .goal{background:var(--chip);border-radius:12px;padding:10px 12px;flex:none;display:flex;flex-direction:column;gap:6px;max-height:46%;overflow:auto}.goal span{color:var(--mu);font-size:14px}
 .gb{display:flex;gap:8px;flex-wrap:wrap}.gb button,.k button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
-.rv{background:#2da44e22;border:1px solid #2da44e;border-radius:10px;padding:8px 10px;font-size:14px}.rv b{display:block;color:#7ee787}.rv code{display:block;margin-top:4px;font:13px ui-monospace,Menlo,monospace;color:#79c0ff;word-break:break-all}
+.rv{background:#2da44e22;border:1px solid #2da44e;border-radius:10px;padding:8px 10px;font-size:14px}.rv b{display:block;color:#7ee787}.rv code{display:block;white-space:pre-wrap;margin-top:4px;font:13px ui-monospace,Menlo,monospace;color:#79c0ff;word-break:break-all}
 #term{flex:1;min-height:90px;overflow:auto;background:#0b0f19;border-radius:12px;padding:10px 12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word}
 #term .c{color:#79c0ff}#term .ok{color:#7ee787}#term .er{color:#ff8b8b}#term .mu{color:#8b949e}#term .u{color:#e3b341}
 .nx{margin-left:8px;border:0;background:#fff;color:#16171a;border-radius:999px;padding:3px 12px;font-weight:600}
@@ -80,9 +84,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) 
 <main>
 <section class="pane nb" id="p0"><h2>Задания</h2><div id="tl" style="display:flex;flex-direction:column;gap:10px"></div></section>
 <div class="stagew"><div class="lap"><div class="lid"><div class="scr"><div class="scr-in">
-<div class="wbar"><i></i><i></i><i></i><button class="wt" data-n="1"></button><button class="wt" data-n="2"></button></div>
+<div class="wbar"><i></i><i></i><i></i><button class="wt" data-n="1"></button><button class="wt" data-n="2"></button><button class="wt" data-n="3"></button></div>
 <div class="wmain">
 <section class="pane" id="p1"><div class="goal" id="goal"></div><div id="term"></div><div class="k" id="k"></div><div class="inp">$<input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="help"></div></section>
+<section class="pane" id="p3"><input id="q" type="search" placeholder="Поиск по справочнику" aria-label="Поиск по справочнику"><div id="ref"><details><summary>Команды терминала</summary><div><table><tr><td>ls</td><td>список файлов</td></tr><tr><td>cat файл</td><td>показать файл</td></tr><tr><td>grep слово файл</td><td>строки со словом</td></tr><tr><td>grep -v слово файл</td><td>строки без слова</td></tr><tr><td>grep -c слово файл</td><td>сколько таких строк</td></tr><tr><td>wc файл</td><td>число строк</td></tr><tr><td>b64 / hex / url</td><td>раскодировать Base64, HEX, %XX</td></tr><tr><td>rot N текст</td><td>сдвиг букв (шифр Цезаря)</td></tr><tr><td>xor ключ hex</td><td>операция XOR</td></tr><tr><td>hash текст</td><td>хэш SHA-256</td></tr><tr><td>answer ответ</td><td>сдать задание</td></tr></table></div></details><details><summary>Кодирование, шифрование, хэширование</summary><div><table><tr><td>Кодирование</td><td>другая запись данных. Ключа нет, обратить может любой (Base64, HEX).</td></tr><tr><td>Шифрование</td><td>обратимо только с ключом (AES).</td></tr><tr><td>Хэширование</td><td>«отпечаток» данных. Обратно не превращается, но слабый пароль можно подобрать (SHA-256).</td></tr></table></div></details><details><summary>Как узнать кодировку</summary><div><table><tr><td>Base64</td><td>A–Z, a–z, 0–9, + /, в конце бывает =</td></tr><tr><td>HEX</td><td>только 0–9 и a–f, чётное число знаков</td></tr><tr><td>URL</td><td>знак % и два символа: %20 — пробел</td></tr></table></div></details><details><summary>Шифр Цезаря и XOR</summary><div><p><b>Цезарь:</b> каждая буква сдвигается на N мест по алфавиту. Вариантов всего 25.</p><p><b>XOR:</b> сравнивает биты: одинаковые дают 0, разные 1. Повторный XOR тем же ключом возвращает исходный текст.</p></div></details><details><summary>Пароли и соль</summary><div><p>Надёжный пароль длинный (от 12 знаков), случайный и свой для каждого сайта. Храните пароли в менеджере паролей и включайте двухфакторный вход.</p><p><b>Соль</b> — случайная добавка к паролю перед хэшированием. Из-за неё одинаковые пароли дают разные хэши.</p><p>Для хранения паролей на настоящих сайтах берут медленные алгоритмы: Argon2, bcrypt, scrypt.</p></div></details><details><summary>Фишинг и письма</summary><div><p>Проверяйте домен по буквам: цифра 1 вместо l, 0 вместо o, лишние слова через дефис.</p><table><tr><td>From</td><td>кем письмо представляется</td></tr><tr><td>Reply-To</td><td>куда уйдёт ответ</td></tr><tr><td>SPF fail</td><td>сервер не имел права слать письма от этого домена</td></tr></table></div></details><details><summary>Атаки и защита</summary><div><table><tr><td>Брутфорс</td><td>перебор паролей. Защита: лимит попыток, 2FA.</td></tr><tr><td>Атака по словарю</td><td>перебор частых паролей.</td></tr><tr><td>SQL-инъекция</td><td>ввод пользователя становится частью запроса к базе. Защита: параметризованные запросы.</td></tr><tr><td>DNS-туннель</td><td>данные прячут в именах доменов. Ищут длинные странные поддомены.</td></tr></table></div></details><details><summary>Порты</summary><div><table><tr><td>22</td><td>SSH, удалённый доступ с шифрованием</td></tr><tr><td>23</td><td>Telnet, без шифрования</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80</td><td>HTTP</td></tr><tr><td>443</td><td>HTTPS</td></tr><tr><td>3306</td><td>MySQL, не открывать в интернет</td></tr></table></div></details><details><summary>Права файлов в Linux</summary><div><p>Пример: <b>-rwxr-xr--</b>. После первого знака три тройки: владелец, группа, остальные.</p><table><tr><td>r</td><td>читать</td></tr><tr><td>w</td><td>изменять</td></tr><tr><td>x</td><td>запускать</td></tr><tr><td>s</td><td>на месте x у владельца: программа запускается с его правами</td></tr></table></div></details><details><summary>Правила этичного хакера</summary><div><p>Проверяйте только свои системы или те, на проверку которых есть письменное разрешение. Чужие пароли и данные не трогают. Найденную уязвимость сообщают владельцу.</p></div></details></div><div id="nf" hidden>Ничего не найдено</div></section>
 <section class="pane" id="p2"><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></section>
 </div></div></div></div><div class="base"></div></div></div>
 </main>
@@ -103,7 +108,17 @@ const F={
 'note.txt':'Vhfxulwb lv d surfhvv',
 'mail.txt':'From: "Поддержка банка" <support@bank-ru.com>\nReply-To: helpdesk@bank-secure.xyz\nSubject: СРОЧНО! Ваша карта заблокирована\nReceived-SPF: fail\nСсылка: http://bank-secure.xyz/unlock',
 'scan.txt':'PORT      STATE  SERVICE\n22/tcp    open   ssh\n23/tcp    open   telnet\n80/tcp    open   http\n443/tcp   open   https\n3306/tcp  open   mysql',
-'files.txt':'3f8a1c9e  report.pdf\nb7e24d10  photo.jpg\n9c0de5aa  invoice.exe\n41ab77f3  notes.txt'};
+'files.txt':'3f8a1c9e  report.pdf\nb7e24d10  photo.jpg\n9c0de5aa  invoice.exe\n41ab77f3  notes.txt',
+"layers.txt":"5a6d78685a7a6f6762574630636e6c766332687259513d3d",
+"auth2.log":"02:10:01 sshd: Failed password for root from 185.220.101.7\n02:10:03 sshd: Failed password for root from 185.220.101.7\n02:10:05 sshd: Failed password for root from 185.220.101.7\n02:10:07 sshd: Failed password for root from 185.220.101.7\n02:10:09 sshd: Failed password for root from 185.220.101.7\n02:10:11 sshd: Failed password for root from 185.220.101.7\n02:14:20 sshd: Failed password for anna from 10.0.0.8\n02:14:31 sshd: Accepted password for anna from 10.0.0.8\n02:30:02 sshd: Failed password for backup from 45.155.205.9\n02:30:40 sshd: Failed password for backup from 45.155.205.9\n02:31:15 sshd: Failed password for backup from 45.155.205.9\n02:31:52 sshd: Accepted password for backup from 45.155.205.9\n02:40:00 sshd: Accepted password for admin from 10.0.0.5",
+"intercept.txt":"Esp alddhzco td qlwnzy",
+"memo.txt":"Пароль спрятан в cipher.txt (XOR).\nКлюч — номер порта службы, которой заменяют telnet.",
+"cipher.txt":"667765652b656378647f65732e2e",
+"web.log":"10.0.0.21 GET /search?q=tom%27s+book\n91.200.12.44 GET /search?q=select+a+gift\n203.0.113.66 GET /login?user=admin%27%20OR%20%271%27%3D%271&pass=1\n10.0.0.8 GET /login?user=anna&pass=%2A%2A%2A\n185.220.101.7 GET /search?q=%3Cb%3Ehello%3C%2Fb%3E\n10.0.0.5 GET /news?title=union+of+clubs",
+"shadow.txt":"user: admin\nsalt: x7_\nsha256(salt+password):\nf4fd106a3fc4f1c8a7d6f4180d46413932e3d80481cb4587a98ca5a2cad491f1",
+"wordlist.txt":"dragon\nletmein\nmonkey2023\nsunshine\nqazwsx2024\nfootball\niloveyou\nadmin123",
+"dns.log":"10:01:02 query www.wikipedia.org\n10:01:10 query 70726f6a.stat-cdn.net\n10:01:13 query mail.google.com\n10:01:17 query 6563743d.stat-cdn.net\n10:01:20 query github.com\n10:01:24 query 6f72696f.stat-cdn.net\n10:01:27 query update.microsoft.com\n10:01:31 query 6e.stat-cdn.net\n10:01:34 query ya.ru",
+"perms.txt":"-rwsr-xr-x  root  root   passwd\n-rw-rw-rw-  anna  users  todo.txt\n-rwxr-xr-x  root  root   report\n-rwsrwxrwx  root  root   backup\n-rw-------  root  root   secrets.db"};
 /* ===== задания с ответами ===== */
 const TK=[
 {t:'Фишинг-ссылка',d:'В urls.txt пять ссылок, одна ведёт на поддельный сайт. Ответь её доменом: answer ДОМЕН',a:['paypa1-secure.com','2'],r:'paypa1-secure.com',x:'Вместо «l» в paypal стоит цифра «1», а домен вообще не paypal.com. Это typosquatting.',s:'cat urls.txt',h:'Сравни домены с настоящими сервисами буква за буквой.'},
@@ -113,8 +128,16 @@ const TK=[
 {t:'Шифр Цезаря',d:'note.txt зашифрован сдвигом на 3. Расшифруй командой rot и ответь последним словом.',a:['process','security is a process'],r:'process',x:'Сдвиг назад на 3 даёт «Security is a process». Шифр Цезаря ломается перебором всех 25 сдвигов.',s:'rot -3 Vhfxulwb lv d surfhvv',h:'rot -3 ТЕКСТ сдвигает буквы назад на 3 (или rot 23).'},
 {t:'Письмо «из банка»',d:'Разбери mail.txt. На какой домен уйдёт твой ответ, если нажать «Ответить»?',a:['bank-secure.xyz'],r:'bank-secure.xyz',x:'Reply-To не совпадает с From, а проверка SPF провалена, значит письмо подделано. Ответ ушёл бы мошенникам.',s:'cat mail.txt',h:'Смотри поле Reply-To, а не From.'},
 {t:'Открытые порты',d:'В scan.txt итог сканирования. Какой порт передаёт пароли удалённого доступа открытым текстом?',a:['23','23/tcp','telnet'],r:'23 (telnet)',x:'Telnet не шифрует трафик, его логин и пароль видны в сети. Его заменяют на SSH (порт 22).',s:'cat scan.txt',h:'Какой из удалённых доступов (ssh или telnet) не шифрует данные?'},
-{t:'Хэш вредоноса',d:'Антивирус сообщил, что вирус имеет хэш 9c0de5aa. Найди имя файла в files.txt.',a:['invoice.exe'],r:'invoice.exe',x:'Сверка хэшей находит известные вирусы. «Счёт» с расширением .exe — типичная маскировка.',s:'grep 9c0de5aa files.txt',h:'grep ШАБЛОН ФАЙЛ ищет строку с хэшем.'}];
-const PN=[['run','Первая команда','Выполни любую команду','term'],['grep','Охотник за логами','Используй grep','search'],['b64','Расшифровщик','Раскодируй Base64','lock'],['rot','Цезарь','Используй rot','key'],['er','Неверно — не страшно','Дай неверный ответ','x'],['hint','Нужна подсказка','Открой подсказку','bulb'],['t4','Полпути','Реши 4 задания','flag'],['t8','Кибердетектив','Реши все задания','shield']];
+{t:'Хэш вредоноса',d:'Антивирус сообщил, что вирус имеет хэш 9c0de5aa. Найди имя файла в files.txt.',a:['invoice.exe'],r:'invoice.exe',x:'Сверка хэшей находит известные вирусы. «Счёт» с расширением .exe — типичная маскировка.',s:'grep 9c0de5aa files.txt',h:'grep ШАБЛОН ФАЙЛ ищет строку с хэшем.'},
+{"t": "Матрёшка", "d": "В layers.txt слово спрятано под двумя слоями кодирования. Сними оба и назови слово после «flag:».", "a": ["matryoshka"], "r": "matryoshka", "x": "Сначала HEX, потом Base64. Сколько слоёв кодировки ни наложи, секрета без ключа не получится.", "s": "cat layers.txt\nhex 5a6d78685a7a6f6762574630636e6c766332687259513d3d\nb64 (строка, которая получилась)", "h": "Только цифры и буквы a–f — это HEX. Результат первого шага тоже закодирован."},
+{"t": "Кого взломали?", "d": "В auth2.log кто-то подобрал пароль и вошёл. Ответь: answer IP ЛОГИН", "a": ["45.155.205.9 backup"], "r": "45.155.205.9 backup", "x": "Больше всего ошибок у 185.220.101.7, но он так и не вошёл. Опасен адрес, где после ошибок идёт Accepted. У anna одна опечатка из внутренней сети.", "s": "grep Accepted auth2.log\ngrep 45.155.205.9 auth2.log", "h": "Начни с успешных входов, затем проверь, что было с каждым адресом до этого."},
+{"t": "Цезарь без подсказки", "d": "intercept.txt зашифрован шифром Цезаря, сдвиг неизвестен. Какой пароль там назван?", "a": ["falcon"], "r": "falcon", "x": "Сдвиг был 11. Всего 25 вариантов, поэтому шифр Цезаря вскрывается перебором за минуты.", "s": "cat intercept.txt\nrot -11 Esp alddhzco td qlwnzy", "h": "Перебирай rot 1, rot 2… пока не получится осмысленный текст. Присмотрись к первому слову из 3 букв."},
+{"t": "XOR и ключ", "d": "Прочитай memo.txt, найди ключ и расшифруй cipher.txt. Назови пароль.", "a": ["sunrise88", "pass=sunrise88"], "r": "sunrise88", "x": "Ключ 22 (порт SSH). XOR обратим: та же операция с тем же ключом и шифрует, и расшифровывает. Однобайтовый ключ легко перебрать.", "s": "cat memo.txt\ncat cipher.txt\nxor 22 667765652b656378647f65732e2e", "h": "telnet заменяют на SSH. Какой у него порт? Команда: xor КЛЮЧ HEX."},
+{"t": "SQL-инъекция", "d": "В web.log один запрос пытается обойти вход на сайт. С какого IP?", "a": ["203.0.113.66"], "r": "203.0.113.66", "x": "После раскодирования видно user=admin' OR '1'='1. Условие всегда истинно. Защита: параметризованные запросы. Апостроф в tom's и слово select сами по себе не атака.", "s": "cat web.log\nurl admin%27%20OR%20%271%27%3D%271", "h": "Раскодируй подозрительные строки командой url. Ищи кавычку вместе с условием, которое всегда верно."},
+{"t": "Пароль по хэшу", "d": "В shadow.txt хэш пароля с солью. Найди пароль из wordlist.txt, который даёт этот хэш.", "a": ["qazwsx2024"], "r": "qazwsx2024", "x": "Это атака по словарю. Соль мешает пользоваться готовыми таблицами хэшей, но слабый пароль всё равно подбирается.", "s": "cat shadow.txt\ncat wordlist.txt\nhash x7_qazwsx2024", "h": "Хэш считается от соли и пароля, слитно: hash x7_слово. Сравнивай начало результата."},
+{"t": "Утечка через DNS", "d": "В dns.log программа тайно отправляет данные в именах сайтов. Как называется проект, который утёк?", "a": ["orion", "project=orion"], "r": "orion", "x": "Это DNS-туннель: данные режут на куски и прячут в поддоменах stat-cdn.net. Склеенные по порядку куски дают project=orion.", "s": "grep stat-cdn dns.log\nhex 70726f6a6563743d6f72696f6e", "h": "Найди домен с непонятными поддоменами. Склей их по порядку без пробелов и раскодируй как HEX."},
+{"t": "Опасные права", "d": "В perms.txt найди файл, который запускается с правами root и который может изменить любой пользователь.", "a": ["backup"], "r": "backup", "x": "s означает запуск с правами владельца (root), а rw у «остальных» разрешает переписать файл. У passwd бит s нормален: изменить его может только root.", "s": "cat perms.txt", "h": "Нужны сразу две вещи: s в правах владельца и w в последней тройке."}];
+const PN=[['run','Первая команда','Выполни любую команду','term'],['grep','Охотник за логами','Используй grep','search'],['b64','Расшифровщик','Раскодируй Base64','lock'],['rot','Цезарь','Используй rot','key'],['er','Неверно — не страшно','Дай неверный ответ','x'],['hint','Нужна подсказка','Открой подсказку','bulb'],['t4','Полпути','Реши 4 задания','flag'],['hex','Слой за слоем','Раскодируй HEX','file'],['xor','Мастер XOR','Используй xor','key'],['hash','Хэш-охотник','Посчитай хэш','search'],['hard','Сложный уровень','Реши задание 9 или дальше','flag'],['ref','Книжный червь','Открой справочник','list'],['all','Кибердетектив','Реши все задания','shield']];
 /* ===== состояние ===== */
 let S={done:[],pins:[],cur:0},fresh=new Set,shown=false;
 try{const j=JSON.parse(localStorage.getItem('adele-cyber'));if(j&&j.pins)S=j}catch(e){}
@@ -122,11 +145,11 @@ const save=()=>{try{localStorage.setItem('adele-cyber',JSON.stringify(S))}catch(
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 const give=id=>{if(S.pins.includes(id))return;S.pins.push(id);fresh.add(id);toast('Новый пин: '+PN.find(p=>p[0]==id)[1]);$('pb').classList.add('dot');drawPins();save()};
 /* ===== отрисовка ===== */
-function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);$('tl').append(b)})}
+function drawTasks(){$('tl').innerHTML='';TK.forEach((t,k)=>{const b=document.createElement('button');b.className='tk '+CL[k%7]+(S.done.includes(k)?' done':'')+(S.cur==k?' cur':'');b.innerHTML=`<span class="cbx">${S.done.includes(k)?ic('check',13):''}</span><span>${t.t}<small>${H(t.d)}</small></span>`;b.onclick=()=>pick(k);if(k==0||k==8){const g=document.createElement('div');g.className='grp';g.textContent=k?'Сложный уровень':'Базовый уровень';$('tl').append(g)}$('tl').append(b)})}
 function drawGoal(){const t=TK[S.cur];$('goal').innerHTML=`<b>Задание ${S.cur+1}: ${t.t}</b><span>${H(t.d)}</span><div class="gb"><button id="gh">${ic('bulb',15)}Подсказка</button><button id="ga">${ic('eye',15)}${shown?'Скрыть ответ':'Показать ответ'}</button></div>`+(shown?`<div class="rv"><b>Ответ: ${H(t.r)}</b>${H(t.x)}<code>${H(t.s)}</code></div>`:'');
  $('gh').onclick=hint;$('ga').onclick=()=>{shown=!shown;drawGoal()}}
 function drawFiles(){$('fl').innerHTML=Object.keys(F).map((n,k)=>`<div class="fl ${CL[k%7]}"><h4>${ic('file',13)} ${n}</h4><pre>${H(F[n])}</pre></div>`).join('')}
-function drawPins(){$('pc').textContent=S.pins.length+' / '+PN.length;$('pb').innerHTML=ic('pin')+`<span class="t">Пины</span> ${S.pins.length}/${PN.length}`;
+function drawPins(){const got=PN.filter(p=>S.pins.includes(p[0])).length;$('pc').textContent=got+' / '+PN.length;$('pb').innerHTML=ic('pin')+`<span class="t">Пины</span> ${got}/${PN.length}`;
  $('bd').innerHTML=PN.map((p,k)=>{const on=S.pins.includes(p[0]);return`<div class="pin ${on?CL[k%7]:'lk'} ${fresh.has(p[0])?'fresh':''}" style="--r:${(k*37%9)-4}deg"><div class="pn">${ic(p[3],30)}</div><div><b>${on?p[1]:'???'}</b><small>${p[2]}</small></div></div>`}).join('')}
 /* ===== терминал ===== */
 const print=h=>{const d=document.createElement('div');d.innerHTML=h;$('term').append(d);$('term').scrollTop=1e9;return d};
@@ -136,42 +159,62 @@ function hint(){print(`<span class="u">Подсказка: ${H(TK[S.cur].h)}</sp
 const HELP=`Команды:
 ls — список файлов
 cat ФАЙЛ — показать файл
-grep [-c] ШАБЛОН ФАЙЛ — найти строки
+grep [-c|-v] ШАБЛОН ФАЙЛ — найти строки
 wc ФАЙЛ — число строк
 b64 ТЕКСТ — раскодировать Base64
 rot N ТЕКСТ — сдвинуть буквы на N
+hex СТРОКА — раскодировать HEX
+url ТЕКСТ — раскодировать %XX из адреса
+xor КЛЮЧ HEX — расшифровать XOR
+hash ТЕКСТ — посчитать SHA-256
 hint — подсказка
 answer ОТВЕТ — ответить на задание
 clear — очистить экран`;
 function ans(r){const t=TK[S.cur],v=r.toLowerCase().replace(/^["'«]+|["'».]+$/g,'').trim();
  if(!v)return er('Формат: answer ТВОЙ_ОТВЕТ');
- if(t.a.includes(v)){if(!S.done.includes(S.cur)){S.done.push(S.cur);if(S.done.length>=4)give('t4');if(S.done.length>=TK.length)give('t8')}
+ if(t.a.includes(v)){if(!S.done.includes(S.cur)){S.done.push(S.cur);if(S.done.length>=4)give('t4');if(S.cur>=8)give('hard');if(S.done.length>=TK.length)give('all')}
   const d=print(`<span class="ok">Верно! ${H(t.x)}</span>`+(S.cur<TK.length-1?'<button class="nx">Дальше</button>':''));const b=d.querySelector('button');if(b)b.onclick=()=>pick(S.cur+1);drawTasks();save()}
  else{give('er');er('Неверно. Попробуй ещё или открой подсказку.')}}
+const bytes=h=>h.match(/../g).map(x=>parseInt(x,16)),text=a=>new TextDecoder().decode(new Uint8Array(a));
+/* SHA-256 без внешних библиотек, работает и из файла */
+function sha256(str){const K=[],h=[],frac=x=>(x-Math.floor(x))*4294967296|0;
+ for(let n=2;K.length<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d==0){p=false;break}if(p){if(h.length<8)h.push(frac(Math.sqrt(n)));K.push(frac(Math.cbrt(n)))}}
+ const m=[...new TextEncoder().encode(str)],bits=m.length*8;m.push(128);while(m.length%64!=56)m.push(0);
+ for(let i=7;i>=0;i--)m.push(Math.floor(bits/2**(8*i))&255);
+ const R=(x,n)=>x>>>n|x<<32-n;
+ for(let o=0;o<m.length;o+=64){const w=[];for(let i=0;i<64;i++)w[i]=i<16?(m[o+4*i]<<24|m[o+4*i+1]<<16|m[o+4*i+2]<<8|m[o+4*i+3]):(w[i-16]+(R(w[i-15],7)^R(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(R(w[i-2],17)^R(w[i-2],19)^w[i-2]>>>10))|0;
+  let[a,b,c,d,e,f,g,k]=h;for(let i=0;i<64;i++){const t1=k+(R(e,6)^R(e,11)^R(e,25))+(e&f^~e&g)+K[i]+w[i]|0,t2=(R(a,2)^R(a,13)^R(a,22))+(a&b^a&c^b&c)|0;k=g;g=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}
+  [a,b,c,d,e,f,g,k].forEach((v,i)=>h[i]=h[i]+v|0)}
+ return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
 function sh(line){const l=line.trim();if(!l)return;print(`<span class="c">$ ${H(l)}</span>`);give('run');
  const c=l.split(/\s+/)[0].toLowerCase(),r=l.slice(c.length).trim();
  if(c=='help')return print(H(HELP));
  if(c=='clear'){$('term').innerHTML='';return}
  if(c=='ls')return print(Object.keys(F).join('  '));
  if(c=='cat'||c=='wc'){const f=F[r];if(f==null)return er('Нет файла «'+r+'». Команда ls покажет список.');return print(c=='cat'?H(f):f.split('\n').length+' строк')}
- if(c=='grep'){const t=r.split(/\s+/),fl=t.filter(x=>x[0]=='-'),a=t.filter(x=>x[0]!='-');if(a.length<2)return er('Формат: grep [-c] ШАБЛОН ФАЙЛ');const n=a[a.length-1],f=F[n];if(f==null)return er('Нет файла «'+n+'».');
-  const p=a[0].replace(/^["']|["']$/g,'').toLowerCase(),m=f.split('\n').filter(x=>x.toLowerCase().includes(p));give('grep');return print(fl.includes('-c')?String(m.length):m.length?H(m.join('\n')):'<span class="mu">(ничего не найдено)</span>')}
+ if(c=='grep'){const t=r.split(/\s+/),fl=t.filter(x=>x[0]=='-'),a=t.filter(x=>x[0]!='-');if(a.length<2)return er('Формат: grep [-c|-v] ШАБЛОН ФАЙЛ');const n=a[a.length-1],f=F[n];if(f==null)return er('Нет файла «'+n+'».');
+  const p=a[0].replace(/^["']|["']$/g,'').toLowerCase(),m=f.split('\n').filter(x=>x.toLowerCase().includes(p)!=fl.includes('-v'));give('grep');return print(fl.includes('-c')?String(m.length):m.length?H(m.join('\n')):'<span class="mu">(ничего не найдено)</span>')}
  if(c=='b64'){try{const s=decodeURIComponent(escape(atob(r)));give('b64');return print(H(s))}catch(e){return er('Это не похоже на Base64.')}}
  if(c=='rot'){const m=r.match(/^(-?\d+)\s+([\s\S]+)$/);if(!m)return er('Формат: rot ЧИСЛО ТЕКСТ, например rot 3 abc');const n=((+m[1]%26)+26)%26;
   give('rot');return print(H(m[2].replace(/[a-z]/gi,ch=>{const b=ch<'a'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+n)%26+b)})))}
+ if(c=='hex'){const h=r.replace(/\s+/g,'');if(!/^([0-9a-f]{2})+$/i.test(h))return er('HEX — это пары символов 0-9 и a-f.');give('hex');return print(H(text(bytes(h))))}
+ if(c=='url'){try{return print(H(decodeURIComponent(r.replace(/\+/g,' '))))}catch(e){return er('Не получилось раскодировать.')}}
+ if(c=='xor'){const m=r.match(/^(\d+)\s+((?:[0-9a-f]{2}\s*)+)$/i);if(!m||+m[1]>255)return er('Формат: xor КЛЮЧ(0-255) HEX, например xor 5 6d60');give('xor');return print(H(text(bytes(m[2].replace(/\s+/g,'')).map(b=>b^+m[1]))))}
+ if(c=='hash'){if(!r)return er('Формат: hash ТЕКСТ');give('hash');return print(sha256(r))}
  if(c=='hint')return hint();
  if(c=='answer'||c=='ответ')return ans(r);
  er('Команда «'+c+'» не найдена. Введи help.')}
 /* ===== события ===== */
-const go=n=>{if(n==0&&innerWidth>900)return;document.body.dataset.tab=n;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==n));document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',+b.dataset.n==n))};
-[['list','Задания'],['term','Терминал'],['file','Улики']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
-const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Улики';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
+const go=n=>{if(n==0&&innerWidth>900)return;if(n==3)give('ref');document.body.dataset.tab=n;[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==n));document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',+b.dataset.n==n))};
+[['list','Задания'],['term','Терминал'],['file','Улики'],['bulb','Справка']].forEach((t,k)=>{const b=document.createElement('button');b.innerHTML=ic(t[0],20)+t[1];b.onclick=()=>go(k);$('nav').append(b)});
+const wts=document.querySelectorAll('.wt');wts[0].innerHTML=ic('term',15)+'Терминал';wts[1].innerHTML=ic('file',15)+'Улики';wts[2].innerHTML=ic('bulb',15)+'Справочник';wts.forEach(b=>b.onclick=()=>go(+b.dataset.n));
 $('mk').innerHTML=P.shield;$('rs').innerHTML=ic('reset')+'<span class="t">Сбросить</span>';$('px').innerHTML=ic('x');
 $('rs').onclick=()=>{S={done:[],pins:[],cur:0};shown=false;save();$('term').innerHTML='';drawTasks();drawGoal();drawPins();print('<span class="mu">Прогресс сброшен.</span>')};
 $('in').addEventListener('keydown',e=>{if(e.key=='Enter'){const v=$('in').value;$('in').value='';sh(v)}});
-['ls','cat ','grep ','b64 ','rot -3 ','answer ','hint','help'].forEach(k=>{const b=document.createElement('button');b.textContent=k.trim();b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(k=='ls'||k=='hint'||k=='help')sh(k);else{$('in').value=k;$('in').focus()}};$('k').append(b)});
+['ls','cat ','grep ','b64 ','hex ','rot -3 ','xor ','url ','hash ','answer ','hint','help'].forEach(k=>{const b=document.createElement('button');b.textContent=k.trim();b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(k=='ls'||k=='hint'||k=='help')sh(k);else{$('in').value=k;$('in').focus()}};$('k').append(b)});
+$('q').oninput=()=>{const v=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#ref details').forEach(d=>{const hit=d.textContent.toLowerCase().includes(v);d.hidden=!hit;d.open=!!v&&hit;n+=hit});$('nf').hidden=!!n};
 $('pb').onclick=()=>{$('pm').classList.add('on');$('pb').classList.remove('dot');drawPins();setTimeout(()=>{fresh=new Set},700)};
 $('px').onclick=()=>$('pm').classList.remove('on');$('pm').onclick=e=>{if(e.target==$('pm'))$('pm').classList.remove('on')};
 drawTasks();drawGoal();drawFiles();drawPins();go(1);
-print('<span class="ok">Добро пожаловать в Adele Labs.</span> Введи <span class="c">help</span>, открой «Улики» и реши задания слева. Ответ в любой момент можно посмотреть кнопкой «Показать ответ».');
+print('<span class="ok">Добро пожаловать в Adele Labs.</span> Введи <span class="c">help</span>, открой «Улики» и «Справочник» и реши задания из списка. Ответ в любой момент можно посмотреть кнопкой «Показать ответ».');
 </script></body></html>
